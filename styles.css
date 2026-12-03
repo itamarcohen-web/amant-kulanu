@@ -403,3 +403,24 @@ html.a11y-contrast .sigpad{border-color:#000}
 .sig-ph[hidden]{display:none}
 
 .hero-grid{grid-template-columns:1fr}.hero-copy{max-width:820px}
+
+/* landing page: no menu, logo + one CTA only */
+.bar{justify-content:space-between}
+.bar-cta{margin-inline-start:auto}
+
+/* text always wraps to the screen width */
+body{overflow-wrap:break-word}
+p,li,summary,label,figcaption,.hint,.sub,.lead{text-wrap:pretty;overflow-wrap:break-word;hyphens:manual}
+h1,h2,h3,.final-sub,.hero-strong{text-wrap:balance;overflow-wrap:break-word}
+.hl{white-space:normal}
+.hand-3d,.hero-title .hand-3d{max-width:100%;white-space:normal}
+.hero-title,.hero-title>*{max-width:100%;min-width:0}
+.final-title{max-width:100%}
+.ce-text{text-align:center}
+@media (max-width:380px){
+  .hero-title{font-size:clamp(2.2rem,12.5vw,3rem)}
+  .section-head h2{font-size:clamp(1.6rem,8vw,2rem)}
+  .btn{padding-inline:18px}
+  .final-title{font-size:clamp(3rem,18vw,4rem)}
+  .kicker{font-size:.8125rem}
+}
