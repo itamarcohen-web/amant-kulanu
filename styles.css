@@ -340,7 +340,7 @@ p,li,summary{overflow-wrap:break-word}
 .section-head h2 .hl::after{background:var(--sky2)}
 
 /* charter */
-.charter{border:2px solid var(--blue);box-shadow:10px 10px 0 var(--blue);border-radius:10px;background:#fff;background-image:linear-gradient(to left,transparent clamp(28px,4vw,44px),rgba(224,82,94,.45) clamp(28px,4vw,44px) calc(clamp(28px,4vw,44px) + 2px),transparent calc(clamp(28px,4vw,44px) + 2px))}
+.charter{border:2px solid var(--blue);box-shadow:10px 10px 0 var(--blue);border-radius:10px;background:#fff}
 .charter::before{height:12px;background:repeating-linear-gradient(135deg,var(--blue) 0 14px,#fff 14px 24px,var(--green) 24px 38px,#fff 38px 48px)}
 .charter::after{content:"";position:absolute;inset-inline-end:clamp(10px,3vw,30px);top:clamp(18px,3vw,30px);width:clamp(70px,11vw,120px);aspect-ratio:1;background:url(assets/logo/kulanu-ring.svg) center/contain no-repeat;opacity:.16;transform:rotate(-14deg);pointer-events:none}
 .clauses li::before{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--green)}
