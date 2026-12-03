@@ -170,20 +170,6 @@
   ["agree", "guardian", "publish", "privacy"].forEach(function (id) { $(id).addEventListener("change", function () { if ($(id).checked) setErr(id, ""); }); });
   form.addEventListener("change", function () { if (grade()) { $("grade-err").hidden = true; form.querySelector(".grades").classList.remove("invalid"); } });
 
-  /* ---------- counter ---------- */
-  function showCount(n) {
-    if (!(n > 0)) return;
-    $("counterNum").textContent = n.toLocaleString("he-IL");
-    $("counter").hidden = false;
-  }
-  if (cfg.countBase > 0) showCount(cfg.countBase);
-  if (cfg.sheetEndpoint) {
-    fetch(cfg.sheetEndpoint + (cfg.sheetEndpoint.indexOf("?") > -1 ? "&" : "?") + "action=count")
-      .then(function (r) { return r.json(); })
-      .then(function (d) { if (d && d.ok) showCount((cfg.countBase || 0) + (d.count || 0)); })
-      .catch(function () {});
-  }
-
   /* ---------- public wall: approved signatures only (images, nothing else) ---------- */
   if (cfg.sheetEndpoint) {
     fetch(cfg.sheetEndpoint + (cfg.sheetEndpoint.indexOf("?") > -1 ? "&" : "?") + "action=signatures")
@@ -245,7 +231,6 @@
     form.hidden = true;
     var d = $("done"); d.hidden = false; d.focus();
     d.scrollIntoView({ behavior: "smooth", block: "center" });
-    showCount((cfg.countBase || 0) + 1);
     var url = cfg.shareUrl || (location.origin + location.pathname);
     var text = "חתמתי על אמנת האחדות של בני הנוער — כי מה שמחבר אותנו חזק ממה שמפריד. גם את/ה? " + url;
     $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(text);

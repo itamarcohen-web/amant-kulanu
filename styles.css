@@ -424,3 +424,11 @@ h1,h2,h3,.final-sub,.hero-strong{text-wrap:balance;overflow-wrap:break-word}
   .final-title{font-size:clamp(3rem,18vw,4rem)}
   .kicker{font-size:.8125rem}
 }
+
+/* no sideways movement at all */
+html{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+body{overflow-x:hidden;overflow-x:clip;max-width:100%;position:relative;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+main,.site-footer,.hero,.section,.final{overflow-x:clip;max-width:100%}
+.ribbon{margin-inline:-6px;width:calc(100% + 12px)}
+.sign-card,.charter,.card,.wall li{max-width:100%}
+img,canvas,svg,video{max-width:100%}
