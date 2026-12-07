@@ -199,25 +199,15 @@
           </div>
 
           <div class="checks">
-            <div class="check" id="agreeWrap">
+            <div class="check consent" id="agreeWrap">
               <input id="agree" name="agree" type="checkbox" required aria-describedby="agree-err">
-              <label for="agree">קראתי את <a href="#charter">אמנת האחדות</a> ואני חותם/ת עליה מרצוני.</label>
+              <label for="agree"><b>אני מאשר/ת ומסכים/ה לכל אלה:</b>
+                <span class="cl-item">קראתי את <a href="#charter">אמנת האחדות</a> ואני חותם/ת עליה מרצוני.</span>
+                <span class="cl-item">החתימה שלי (תמונה בלבד, בלי שם, עיר או בית ספר) תתפרסם בקיר החתימות באתר אחרי בדיקה, ואפשר לבקש להסיר אותה בכל עת.</span>
+                <span class="cl-item">הפרטים שמסרתי יישמרו אצל מיזם ״כולנו״ לפי <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span>
+                <span class="cl-item">אני בן/בת 18 ומעלה, <b>או</b> שההורה או האפוטרופוס שלי יודעים ומסכימים לחתימה, לפרסומה ולמסירת הפרטים.</span>
+              </label>
               <p class="err" id="agree-err" hidden></p>
-            </div>
-            <div class="check" id="guardianWrap">
-              <input id="guardian" name="guardian" type="checkbox" required aria-describedby="guardian-err">
-              <label for="guardian">אני מצהיר/ה שאני בן/בת 18 ומעלה, <b>או</b> שההורה או האפוטרופוס שלי יודעים על החתימה, מסכימים לה, לפרסום החתימה באתר ולמסירת הפרטים שלי, ושהם קראו את <a href="privacy.html#minors" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</label>
-              <p class="err" id="guardian-err" hidden></p>
-            </div>
-            <div class="check" id="publishWrap">
-              <input id="publish" name="publish" type="checkbox" required aria-describedby="publish-err">
-              <label for="publish">אני מאשר/ת לפרסם <b>את החתימה שלי בלבד</b> (תמונת החתימה, בלי שם, עיר, בית ספר או כיתה) בקיר החתימות באתר, אחרי בדיקה של צוות המיזם. אפשר לבקש להסיר אותה בכל עת.</label>
-              <p class="err" id="publish-err" hidden></p>
-            </div>
-            <div class="check" id="privacyWrap">
-              <input id="privacy" name="privacy" type="checkbox" required aria-describedby="privacy-err">
-              <label for="privacy">קראתי ואני מאשר/ת את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>, לרבות שמירת הפרטים והחתימה שלי אצל מיזם ״כולנו״ והעברתם לספקי השירות המנויים בה.</label>
-              <p class="err" id="privacy-err" hidden></p>
             </div>
             <div class="check" id="updatesWrap">
               <input id="updates" name="updates" type="checkbox" aria-describedby="updates-hint">

@@ -159,7 +159,7 @@
     if (gBad) { ok = false; first = first || form.querySelector('input[name="grade"]'); }
     if (!sigOk()) { setSigErr(mode === "typed" ? "הקלידו חתימה כדי להמשיך." : "צריך לחתום עם האצבע בתוך המסגרת, אפשר גם שרבוט קצר."); ok = false; first = first || (mode === "typed" ? $("sigText") : pad); }
     else setSigErr("");
-    [["agree", "כדי לחתום צריך לאשר שקראת את האמנה."], ["guardian", "צריך להצהיר שאת/ה בן/בת 18 ומעלה או שההורים שלך יודעים ומסכימים."], ["publish", "כדי להמשיך צריך לאשר את פרסום החתימה בקיר החתימות."], ["privacy", "צריך לאשר את שמירת הפרטים כדי להמשיך."]].forEach(function (c) {
+    [["agree", "כדי לחתום צריך לסמן שאת/ה מאשר/ת ומסכימ/ה, כולל שההורים שלך יודעים אם את/ה מתחת לגיל 18."]].forEach(function (c) {
       var el = $(c[0]), bad = !el.checked;
       setErr(c[0], bad ? c[1] : "");
       if (bad) { ok = false; first = first || el; }
@@ -167,7 +167,7 @@
     return { ok: ok, first: first };
   }
   rules.forEach(function (r) { $(r[0]).addEventListener("blur", function () { var el = $(r[0]); if (val(el)) setErr(r[0], r[1](val(el)) ? "" : r[2]); }); });
-  ["agree", "guardian", "publish", "privacy"].forEach(function (id) { $(id).addEventListener("change", function () { if ($(id).checked) setErr(id, ""); }); });
+  ["agree"].forEach(function (id) { $(id).addEventListener("change", function () { if ($(id).checked) setErr(id, ""); }); });
   form.addEventListener("change", function () { if (grade()) { $("grade-err").hidden = true; form.querySelector(".grades").classList.remove("invalid"); } });
 
   /* ---------- public wall: approved signatures only (images, nothing else) ---------- */
@@ -204,8 +204,8 @@
     var payload = {
       type: "amana",
       firstName: val(fFirst), lastName: val(fLast), city: val(fCity), school: val(fSchool), grade: grade(), phone: val($("phone")),
-      signature: exportSig(), signatureMode: mode, publishConsent: $("publish").checked ? "yes" : "no",
-      guardianConfirmed: $("guardian").checked ? "yes" : "no", privacyApproved: $("privacy").checked ? "yes" : "no",
+      signature: exportSig(), signatureMode: mode, publishConsent: $("agree").checked ? "yes" : "no",
+      guardianConfirmed: $("agree").checked ? "yes" : "no", privacyApproved: $("agree").checked ? "yes" : "no",
       updatesConsent: $("updates").checked ? "yes" : "no", policyVersion: cfg.policyVersion || "",
       signedAt: new Date().toISOString(), page: location.href
     };

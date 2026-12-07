@@ -432,3 +432,12 @@ main,.site-footer,.hero,.section,.final{overflow-x:clip;max-width:100%}
 .ribbon{margin-inline:-6px;width:calc(100% + 12px)}
 .sign-card,.charter,.card,.wall li{max-width:100%}
 img,canvas,svg,video{max-width:100%}
+
+/* hero headline: both lines are the same actual size, large, and scale smoothly with the screen */
+.hero-title{font-size:clamp(2.3rem,9.4vw,6.5rem);line-height:1.05;gap:.1em}
+.hero-title .hand-solid,.hero-title .hand-3d{font-size:1em;line-height:1.05}
+@media (max-width:380px){.hero-title{font-size:clamp(2.1rem,10.6vw,2.6rem)}}
+
+.consent label{font-size:.9375rem}
+.consent .cl-item{display:block;position:relative;padding-inline-start:1.1em;margin-top:6px;color:var(--g700)}
+.consent .cl-item::before{content:"•";position:absolute;inset-inline-start:0;color:var(--blue);font-weight:700}
